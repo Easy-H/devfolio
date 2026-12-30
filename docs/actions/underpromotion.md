@@ -2,7 +2,13 @@
 title: underpromotion
 date: 2026-05-05
 tags: [개인 프로젝트, CI/CD]
+marp: true
+theme: portfolio
 ---
+
+<!-- _class: dense -->
+
+## underpromotion
 
 > Markdown 저장소를 포트폴리오 사이트로 빌드하고 배포하는 재사용 워크플로
 
@@ -15,6 +21,10 @@ jobs:
   site:
     uses: chess-freak/underpromotion/.github/workflows/build.yml@main
 ```
+
+---
+
+<!-- _class: dense -->
 
 ## 설계에서 고려한 점
 

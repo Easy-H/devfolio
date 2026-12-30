@@ -2,7 +2,13 @@
 title: notation
 date: 2026-04-27
 tags: [개인 프로젝트, CI/CD]
+marp: true
+theme: portfolio
 ---
+
+<!-- _class: dense -->
+
+## notation
 
 > PR에서 바뀐 클래스 구조를 댓글로 요약하는 GitHub Action
 
@@ -19,7 +25,11 @@ jobs:
     uses: chess-freak/notation/.github/workflows/structure.yml@main
 ```
 
-![notation 웹의 클래스 다이어그램과 히스토리 화면](../../img/actions/notation.png)
+![half notation 웹의 클래스 다이어그램과 히스토리 화면](../../img/actions/notation.png)
+
+---
+
+<!-- _class: dense -->
 
 ## 설계에서 고려한 점
 

@@ -1,3 +1,6 @@
+view: slide
+source:
+  - { src: underpromotion.md, layout: tall }
 thumbnail: /img/actions/underpromotion.png
 summary: "재사용 워크플로&#10;Markdown 사이트 빌드와 배포"
 social:
