@@ -8,6 +8,7 @@ pages:
       - title: 프로젝트
         source: docs/projects
         type: portfolio
+        list: cards
         sort: oldest
       - title: GitHub Actions
         source: docs/actions

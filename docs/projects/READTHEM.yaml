@@ -1,8 +1,9 @@
 view: slide
 source:
+  - { src: ../../overview/image/readthem-home.png, layout: wide }
   - { src: READTHEM.md, layout: tall }
-thumbnail: /overview/image/readthem-home.png
-summary: "Spring Boot | MySQL | Redis&#10;도서 리뷰 플랫폼&#10;2026.06 ~ 2026.08"
+thumbnail: /img/projects/readthem.svg
+summary: "도서 리뷰 플랫폼 / Spring Boot, MySQL, Redis"
 social:
   - title: github
     info: Code

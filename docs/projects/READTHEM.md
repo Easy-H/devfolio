@@ -12,8 +12,6 @@ theme: portfolio
 
 > 개발자를 위한 도서 리뷰 플랫폼
 
-![half READTHEM 서비스 홈의 도서 검색, 인기 도서와 리뷰](../../overview/image/readthem-home.png)
-
 - 기간: 2026.06 ~ 2026.08
 - 팀: allday-project (백엔드 3명)
 - 담당: 인증 / 인가, GitHub 소셜 로그인, 리뷰 / 찜 API

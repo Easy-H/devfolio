@@ -1,8 +1,8 @@
 view: slide
 source:
   - { src: CrewOn.md, layout: tall }
-thumbnail: /overview/image/crewon-github-app.png
-summary: "Spring Boot | PostgreSQL | Redis&#10;팀 매칭 플랫폼&#10;2026.08 ~ 2026.09"
+thumbnail: /img/projects/crewon.svg
+summary: "팀 매칭 플랫폼 / Spring Boot, PostgreSQL, Redis"
 social:
   - title: github
     info: Code

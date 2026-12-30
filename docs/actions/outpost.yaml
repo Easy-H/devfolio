@@ -1,0 +1,9 @@
+view: slide
+source:
+  - { src: outpost.md, layout: tall }
+thumbnail: /img/actions/outpost-logo.png
+summary: "재사용 워크플로&#10;문서 사이트 배포와 판 보관"
+social:
+  - title: github
+    info: Code
+    url: https://github.com/chess-freak/outpost

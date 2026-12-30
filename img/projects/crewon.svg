@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="CrewOn 로고">
+  <rect width="800" height="450" fill="#ffffff"/>
+  <g transform="translate(130 147) scale(6.5)" fill="none" stroke="#b0134f" stroke-width="1.8" stroke-linecap="square">
+    <circle cx="12" cy="6" r="3"/>
+    <path d="M12 9v7"/>
+    <path d="M7 20h10l-1.5-4h-7z"/>
+  </g>
+  <text x="300" y="255" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="84" font-weight="900" fill="#1f1a3d" textLength="380" lengthAdjust="spacingAndGlyphs">CREW<tspan fill="#b0134f">ON</tspan></text>
+</svg>
