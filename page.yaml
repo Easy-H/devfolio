@@ -1,0 +1,11 @@
+# 페이지마다 주소와 보여줄 문서를 적는다. 적은 순서가 화면과 메뉴의 순서다.
+pages:
+  - link: /
+    sections:
+      - title: 소개
+        source: docs/소개.md
+        type: about
+      - title: 프로젝트
+        source: docs/projects
+        type: portfolio
+        sort: oldest

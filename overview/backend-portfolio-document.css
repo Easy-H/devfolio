@@ -1,0 +1,8 @@
+/* @theme backend-portfolio-document */
+@import "default";
+
+section {
+  width: 794px;
+  height: 1123px;
+  align-content: start;
+}

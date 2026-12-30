@@ -1,0 +1,11 @@
+/* 프로젝트 본문의 그림은 본문 폭을 넘지 않는다 */
+.portfolio-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* 긴 경로가 화면을 밀어내지 않게 한다 */
+.portfolio-body :not(pre) > code {
+  overflow-wrap: anywhere;
+}

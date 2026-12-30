@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 126" role="img" aria-labelledby="title">
+  <title id="title">Java 검색 결과가 누락된 이유</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#28645e"/></marker></defs>
+  <g text-anchor="middle" fill="#142845" font-family="Paperlogy, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+    <rect x="12" y="14" width="208" height="98" rx="9" fill="#e8f3ef" stroke="#83a49c"/>
+<text x="116" y="52" font-size="22" font-weight="700">Java</text>
+<text x="116" y="84" font-size="17">검색어</text>
+<path d="M219 63h17" stroke="#28645e" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="246" y="14" width="208" height="98" rx="9" fill="#e8f3ef" stroke="#83a49c"/>
+<text x="350" y="52" font-size="22" font-weight="700">ja / av / va</text>
+<text x="350" y="84" font-size="17">2글자 ngram으로 분리</text>
+<path d="M453 63h17" stroke="#28645e" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="480" y="14" width="208" height="98" rx="9" fill="#e8f3ef" stroke="#83a49c"/>
+<text x="584" y="52" font-size="22" font-weight="700">검색 결과 0건</text>
+<text x="584" y="84" font-size="17">기본 stopword a로 제거</text>
+  </g>
+</svg>
