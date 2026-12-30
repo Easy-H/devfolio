@@ -23,14 +23,7 @@ theme: portfolio
 
 ## 백엔드 구성
 
-```text
-Client
-  └─ Spring Boot API
-       ├─ GitHub OAuth: 소셜 로그인
-       ├─ MySQL: 사용자, 도서, 리뷰, 검색
-       ├─ Redis: 조회수 집계, 인기 도서
-       └─ Redis가 없을 때: DB 조회수 fallback
-```
+![diagram READTHEM 백엔드 구성](../../img/diagrams/readthem-backend.svg)
 
 ![diagram READTHEM 배포 구성도](../../overview/image/readthem-deployment.png)
 
@@ -89,9 +82,9 @@ ORDER BY MATCH(b.title, b.authors, b.publisher)
 
 ### 검색 fallback의 트랜잭션 분리
 
-- H2 환경에서 MySQL 전용 FULLTEXT 쿼리가 실패함
-- 예외를 잡아 제목 검색으로 전환해도, 같은 트랜잭션이 rollback-only라 응답에 실패함
-- 트랜잭션이 없는 파사드에서 예외를 받고, 별도 트랜잭션에서 제목 검색을 실행함
+H2 환경에서 MySQL 전용 FULLTEXT 쿼리가 실패하면서 드러난 문제
+
+![diagram 검색 fallback의 트랜잭션 분리 전후](../../img/diagrams/readthem-fallback.svg)
 
 ### Redis 미배포
 
@@ -114,6 +107,8 @@ ORDER BY MATCH(b.title, b.authors, b.publisher)
 - 사용하던 Gemini 코드 리뷰 액션은 PR에서 변경된 파일만 참조해, 리팩토링 규칙 문서를 읽지 못했음
 - 참조할 문서의 내용을 리뷰 설정 파일 뒤에 덧붙이는 composite action을 만들어 해결함
 - PR 본문에 `Review Refactoring`을 적으면 규칙 문서와 아키텍처 문서를 덧붙임
+![diagram 리뷰 설정에 참조 문서를 덧붙이는 흐름](../../img/diagrams/readthem-review.svg)
+
 - [PR #29](https://github.com/prgrms-be-devcourse/NBE10-12-3-ADP/pull/29)
 
 ## 트러블슈팅 기록

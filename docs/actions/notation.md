@@ -8,11 +8,9 @@ theme: portfolio
 
 <!-- _class: dense -->
 
-## notation
+## 개요
 
 > PR에서 바뀐 클래스 구조를 댓글로 요약하는 GitHub Action
-
-## 개요
 
 notation은 소스 코드를 분석해 클래스 구조와 관계를 보여주는 웹 애플리케이션입니다. 같은 분석 코드를 Node에서도 실행하도록 분리해, PR을 올리면 추가, 삭제, 변경, 이동한 클래스를 알려주는 GitHub Action을 만들었습니다.
 
@@ -25,7 +23,7 @@ jobs:
     uses: chess-freak/notation/.github/workflows/structure.yml@main
 ```
 
-![half notation 웹의 클래스 다이어그램과 히스토리 화면](../../img/actions/notation.png)
+![diagram notation Action의 실행 흐름](../../img/diagrams/notation-flow.svg)
 
 ---
 

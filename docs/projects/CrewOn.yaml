@@ -1,5 +1,6 @@
 view: slide
 source:
+  - { src: ../../video/crewon-pr-sync.mp4, layout: wide }
   - { src: CrewOn.md, layout: tall }
 thumbnail: /img/projects/crewon.svg
 summary: "팀 매칭 플랫폼 / Spring Boot, PostgreSQL, Redis"

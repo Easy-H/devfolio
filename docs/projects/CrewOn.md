@@ -33,13 +33,7 @@ theme: portfolio
 
 ## GitHub App 기반 PR 동기화
 
-```text
-GitHub App 권한 인증
-  └─ 접근 가능한 저장소 조회
-       └─ PR 생성 / 변경 Webhook 수신
-            └─ 서비스 PR 데이터 저장
-                 └─ 알림 이벤트 전달
-```
+![diagram GitHub App 기반 PR 동기화 흐름](../../img/diagrams/crewon-pr-sync.svg)
 
 초안의 배치 폴링은 다음 주기까지 반영이 늦고, 연동이 늘수록 API 호출이 늘어나 Webhook 방식으로 전환함
 

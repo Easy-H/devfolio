@@ -8,11 +8,9 @@ theme: portfolio
 
 <!-- _class: dense -->
 
-## underpromotion
+## 개요
 
 > Markdown 저장소를 포트폴리오 사이트로 빌드하고 배포하는 재사용 워크플로
-
-## 개요
 
 문서 저장소에는 Markdown과 짧은 워크플로만 두고, 빌드와 GitHub Pages 배포는 underpromotion이 맡습니다. 이 사이트와 [게임 클라이언트 포트폴리오](https://easy-h.github.io/portfolio/)가 이 워크플로로 배포됩니다.
 
@@ -21,6 +19,8 @@ jobs:
   site:
     uses: chess-freak/underpromotion/.github/workflows/build.yml@main
 ```
+
+![diagram underpromotion 워크플로의 실행 흐름](../../img/diagrams/underpromotion-flow.svg)
 
 ---
 

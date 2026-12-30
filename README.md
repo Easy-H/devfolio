@@ -18,7 +18,8 @@ docs/
 └ projects/
   ├ CrewOn.md         글. 파일 이름이 주소가 된다
   └ CrewOn.yaml       썸네일, 카드 문구, 버튼
-img/                  사이트 아이콘과 썸네일
+img/                  아이콘, 썸네일, 흐름 그림
+video/                슬라이드의 시연 영상
 overview/             전체 요약 포트폴리오와 그림. 글은 사이트에 나오지 않는다
 ```
 
