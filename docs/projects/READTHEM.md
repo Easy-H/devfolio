@@ -100,12 +100,19 @@ ORDER BY MATCH(b.title, b.authors, b.publisher)
 - Redis가 없으면 데이터베이스 조회수를 사용하는 fallback을 추가함
 - 외부 인프라의 불가용 상황도 기능 구현 범위에 포함해야 한다는 기준을 세움
 
+## 코드 리뷰 자동화
+
+- 사용하던 Gemini 코드 리뷰 액션은 PR에서 변경된 파일만 참조해, 리팩토링 규칙 문서를 읽지 못했음
+- 참조할 문서의 내용을 리뷰 설정 파일 뒤에 덧붙이는 composite action을 만들어 해결함
+- PR 본문에 `Review Refactoring`을 적으면 규칙 문서와 아키텍처 문서를 덧붙이도록 구성함
+- [Gemini 코드 리뷰가 참조 문서를 읽지 못한 문제](https://easy-h.github.io/troubleshooting/readthem/gemini-review-reference/) / [PR](https://github.com/prgrms-be-devcourse/NBE10-12-3-ADP/pull/29)
+
 ## 트러블슈팅 기록
 
-- [MySQL FULLTEXT ngram 검색 누락](https://github.com/Easy-H/troubleshooting/blob/main/readthem/mysql-fulltext-ngram.md)
-- [fallback 트랜잭션의 UnexpectedRollbackException](https://github.com/Easy-H/troubleshooting/blob/main/readthem/redis-fallback-transaction.md)
-- [Redis 미배포로 도서 페이지 조회 실패](https://github.com/Easy-H/troubleshooting/blob/main/readthem/redis-missing-deployment.md)
-- [권한 값 누락으로 소셜 로그인 실패](https://github.com/Easy-H/troubleshooting/blob/main/readthem/social-login-role-null.md)
+- [MySQL FULLTEXT ngram 검색 누락](https://easy-h.github.io/troubleshooting/readthem/mysql-fulltext-ngram/)
+- [fallback 트랜잭션의 UnexpectedRollbackException](https://easy-h.github.io/troubleshooting/readthem/redis-fallback-transaction/)
+- [Redis 미배포로 도서 페이지 조회 실패](https://easy-h.github.io/troubleshooting/readthem/redis-missing-deployment/)
+- [권한 값 누락으로 소셜 로그인 실패](https://easy-h.github.io/troubleshooting/readthem/social-login-role-null/)
 
 ## 시각 자료
 

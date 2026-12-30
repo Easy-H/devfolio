@@ -61,8 +61,9 @@ tags: [팀 프로젝트, 백엔드]
 
 ## 트러블슈팅 기록
 
-- [SSE 재접속 중 HikariCP Connection Pool 소진](https://github.com/Easy-H/troubleshooting/blob/main/crewon/sse-hikaricp.md)
-- [JWT payload 계약 불일치](https://github.com/Easy-H/troubleshooting/blob/main/crewon/jwt-payload.md)
+- [SSE 재접속 중 HikariCP Connection Pool 소진](https://easy-h.github.io/troubleshooting/crewon/sse-hikaricp/)
+- [JWT payload 계약 불일치](https://easy-h.github.io/troubleshooting/crewon/jwt-payload/)
+- [`@WithUserDetails` 테스트의 인증 정보 누락](https://easy-h.github.io/troubleshooting/crewon/withuserdetails-securityuser/)
 
 ## 시각 자료
 

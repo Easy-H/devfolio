@@ -13,10 +13,11 @@ configure.yaml        사이트 이름, 이메일, 색
 page.yaml             첫 화면의 구역
 docs/
 ├ 소개.md
+├ actions/            GitHub Actions를 만든 프로젝트
 └ projects/
   ├ CrewOn.md         글. 파일 이름이 주소가 된다
   └ CrewOn.yaml       썸네일, 카드 문구, 버튼
-img/                  사이트 아이콘
+img/                  사이트 아이콘과 GitHub Actions 썸네일
 overview/             전체 요약 포트폴리오와 그림. 글은 사이트에 나오지 않는다
 ```
 
