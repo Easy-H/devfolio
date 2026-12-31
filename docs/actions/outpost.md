@@ -6,9 +6,13 @@ marp: true
 theme: portfolio
 ---
 
-<!-- _class: dense -->
+<!-- _class: media -->
 
-## outpost
+<iframe src="https://chess-freak.github.io/outpost/" title="outpost 문서" loading="lazy" allowfullscreen></iframe>
+
+---
+
+## 개요
 
 > 근거 자료와 판마다 달라진 내용을 확인할 수 있는 문서 사이트를 만드는 재사용 워크플로
 
@@ -20,7 +24,9 @@ jobs:
     uses: chess-freak/outpost/.github/workflows/build.yml@v2
 ```
 
-### 워크플로
+---
+
+## 워크플로
 
 - `build.yml`: 문서 사이트를 빌드하고, 발행한 판을 보관한 뒤 배포
 - `release.yml`: 태그를 올리면 자료 묶음을 붙인 Release 생성
@@ -33,8 +39,6 @@ jobs:
 
 ---
 
-<!-- _class: dense -->
-
 ## 설계에서 고려한 점
 
 - **최소 권한:** 문서의 HTML을 여는 빌드 작업에는 저장소 쓰기 권한을 주지 않습니다. Release 저장은 별도 작업에서 합니다.
@@ -42,7 +46,13 @@ jobs:
 - **인용 주소 보존:** 새 판을 Release에 저장한 뒤 배포합니다. 지난 판을 읽지 못하면 배포를 멈춥니다.
 - **버전:** 내보낸 버전은 날짜 태그로 고정하고, 설정과 주소가 호환되는 최신 빌더는 `v2` 태그로 가리킵니다.
 
+---
+
+## 작업 순서
+
 ![diagram outpost의 작업 순서](../../img/diagrams/outpost-flow.svg)
+
+---
 
 ## 검증
 

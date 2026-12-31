@@ -23,3 +23,13 @@
 .card-tags {
   display: none;
 }
+
+/* 슬라이드와 넘김 버튼이 한 화면에 들어오게 폭을 화면 높이에 맞춘다 */
+.deck:not(:fullscreen) {
+  max-width: max(480px, calc((100vh - 230px) * var(--ratio)));
+}
+
+/* 상단 메뉴의 아이콘을 80%로 줄인다. 옆의 이름은 줄어든 만큼 왼쪽으로 온다 */
+#nav-icon-box { width: 32px; height: 32px; }
+/* 줄인 아이콘과 이름, 메뉴를 상단 메뉴의 높이 가운데에 맞춘다 */
+.navbar > .container { min-height: 60px; align-items: center; }

@@ -6,7 +6,11 @@ marp: true
 theme: portfolio
 ---
 
-<!-- _class: dense -->
+<!-- _class: media -->
+
+![wide READTHEM 서비스 홈](../../overview/image/readthem-home.png)
+
+---
 
 ## READTHEM.md
 
@@ -23,13 +27,20 @@ theme: portfolio
 
 ## 백엔드 구성
 
+<div class="cols">
+<div>
+
 ![diagram READTHEM 백엔드 구성](../../img/diagrams/readthem-backend.svg)
+
+</div>
+<div>
 
 ![diagram READTHEM 배포 구성도](../../overview/image/readthem-deployment.png)
 
----
+</div>
+</div>
 
-<!-- _class: dense -->
+---
 
 ## 검색 방식 선택
 
@@ -42,6 +53,13 @@ theme: portfolio
 | FULLTEXT + ngram | MySQL 기능만으로 부분 검색과 성능 개선 가능. 검색 누락은 따로 검증 필요 |
 | 별도 검색 기술(Groonga 등) | 확장성은 있지만 현재 규모에서는 운영 / 학습 / 연동 비용이 큼 |
 
+---
+
+## 적용한 검색 쿼리와 결과
+
+<div class="cols">
+<div>
+
 ```sql
 SELECT b.*
 FROM book b
@@ -52,21 +70,11 @@ ORDER BY MATCH(b.title, b.authors, b.publisher)
       b.id DESC;
 ```
 
----
-
-<!-- _class: dense -->
-
-## 검색 결과와 품질
+</div>
+<div>
 
 - 100만 건 기준 검색 시간을 **20초에서 400ms 이하**로 단축함
 - 운영 환경에서 5개 키워드로 같은 검색 API를 반복 요청해 측정함
-
-### 속도를 개선한 뒤 확인한 검색 누락
-
-![diagram Java가 ngram으로 나뉜 뒤 기본 stopword로 제외되는 과정](../../overview/image/readthem-ngram.svg)
-
-- ngram과 기본 stopword의 조합 때문에 `Java`, `a` 등의 결과가 누락됨
-- 속도뿐 아니라 짧은 검색어와 긴 검색어의 결과 일관성도 품질 기준으로 삼음
 
 ### 보완할 검증
 
@@ -74,23 +82,73 @@ ORDER BY MATCH(b.title, b.authors, b.publisher)
 - stopword 설정 변경 전후의 검색 결과 비교
 - 실제 실행 계획과 인덱스 사용 여부
 
+</div>
+</div>
+
+---
+
+## 검색 시간을 줄인 뒤에도 검색 품질을 검증
+
+![diagram Java가 ngram으로 나뉜 뒤 기본 stopword로 제외되는 과정](../../overview/image/readthem-ngram.svg)
+
+<div class="cols cards">
+<div>
+
+### 검색 누락
+
+LIKE에서는 나오던 `Java`가 FULLTEXT에서는 0건이었습니다.
+
+두 글자 토큰에 기본 stopword인 `a`가 포함돼 모두 제외됐습니다.
+
+</div>
+<div>
+
+### 복구와 확인
+
+같은 MySQL 세션에서 stopword를 끄고 인덱스를 다시 만들었습니다.
+
+재생성 후 `Java` 검색이 정상화됐습니다.
+
+</div>
+</div>
+
 ---
 
 <!-- _class: dense -->
 
-## 장애 상황의 대체 경로
-
-### 검색 fallback의 트랜잭션 분리
-
-H2 환경에서 MySQL 전용 FULLTEXT 쿼리가 실패하면서 드러난 문제
+## 검색 fallback의 트랜잭션 분리
 
 ![diagram 검색 fallback의 트랜잭션 분리 전후](../../img/diagrams/readthem-fallback.svg)
 
-### Redis 미배포
+H2 환경에서 MySQL 전용 FULLTEXT 쿼리가 실패했습니다. 제목을 다시 조회하는 데는 성공했지만 최종 응답은 실패했습니다.
 
-- 배포 환경에 Redis가 없어 도서 상세와 메인 페이지가 실패함
-- 로컬에서 Redis를 중지해 같은 오류를 재현함
-- Redis가 없으면 DB 조회수를 사용하는 fallback을 추가함
+<div class="cols cards">
+<div>
+
+### 기존 / 같은 트랜잭션
+
+1. FULLTEXT 검색 실패
+2. 같은 트랜잭션에서 제목 검색
+3. `rollback-only`로 최종 응답 실패
+
+</div>
+<div>
+
+### 변경 후 / 분리된 트랜잭션
+
+1. 실패한 FULLTEXT 트랜잭션 종료
+2. 트랜잭션이 없는 파사드에서 예외 처리
+3. 별도 트랜잭션에서 제목 검색 실행
+
+</div>
+</div>
+
+---
+
+## 배포 장애에서 인증과 인프라 원인 분리
+
+<div class="cols cards">
+<div>
 
 ### 소셜 로그인 실패
 
@@ -98,9 +156,19 @@ H2 환경에서 MySQL 전용 FULLTEXT 쿼리가 실패하면서 드러난 문제
 - JWT가 참조하는 권한 필드가 기존 데이터에서 `null`인 것을 확인함
 - 누락 값을 채워 복구함. 인증 필드를 바꿀 때는 기존 데이터의 마이그레이션과 기본값을 함께 검토해야 함
 
----
+</div>
+<div>
 
-<!-- _class: dense -->
+### Redis 미배포
+
+- 배포 환경에 Redis가 없어 도서 상세와 메인 페이지가 실패함
+- 로컬에서 Redis를 중지해 같은 오류를 재현함
+- Redis가 없으면 DB 조회수를 사용하는 fallback을 추가함
+
+</div>
+</div>
+
+---
 
 ## 코드 리뷰 자동화
 
@@ -110,6 +178,8 @@ H2 환경에서 MySQL 전용 FULLTEXT 쿼리가 실패하면서 드러난 문제
 ![diagram 리뷰 설정에 참조 문서를 덧붙이는 흐름](../../img/diagrams/readthem-review.svg)
 
 - [PR #29](https://github.com/prgrms-be-devcourse/NBE10-12-3-ADP/pull/29)
+
+---
 
 ## 트러블슈팅 기록
 

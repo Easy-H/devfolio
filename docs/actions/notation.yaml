@@ -1,7 +1,4 @@
-view: slide
-source:
-  - { src: 'https://chess-freak.github.io/notation/?repo=https://github.com/chess-freak/notation.git&exclude=test/fixtures/**', layout: wide }
-  - { src: notation.md, layout: tall }
+portrait: notation-세로.md
 thumbnail: /img/actions/notation-logo.png
 summary: "GitHub Action&#10;PR 클래스 구조 변화 요약"
 social:

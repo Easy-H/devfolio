@@ -1,5 +1,5 @@
 /* @theme portfolio */
-/* 프로젝트 글의 세로 슬라이드. 색은 사이트의 CSS 변수를 따른다 */
+/* 프로젝트 글의 세로 슬라이드. 색은 사이트의 밝은 / 어두운 모드를 따른다 */
 @import 'default';
 
 section {
@@ -8,19 +8,23 @@ section {
   justify-content: flex-start;
   padding: 56px;
   font-size: 28px;
-  background: var(--slide-bg, #fff);
-  color: var(--text-main, #222);
-  --fgColor-default: var(--text-main, #222);
-  --fgColor-accent: var(--accent-color, #0969da);
-  --bgColor-muted: var(--secondary-bg, #f6f8fa);
-  --bgColor-neutral-muted: var(--accent-soft, #818b981f);
-  --borderColor-default: var(--border-color, #d1d9e0);
+  font-family: Paperlogy, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --accent: light-dark(#2456a6, #6d9ff1);
+  --wash: color-mix(in srgb, var(--accent) 10%, transparent);
+  --heading: light-dark(#11233e, #fff);
+  background: light-dark(#f8fafd, #151d2c);
+  color: light-dark(#1d293d, #e4eaf5);
+  --fgColor-default: light-dark(#1d293d, #e4eaf5);
+  --fgColor-accent: var(--accent);
+  --bgColor-muted: var(--wash);
+  --bgColor-neutral-muted: var(--wash);
+  --borderColor-default: light-dark(#dbe3ee, #33415c);
 }
 section.intro { font-size: 27px; }
 section.dense { font-size: 25px; }
 
-h2 { margin: 0 0 24px; color: var(--text-main, #222); }
-h3 { margin: 28px 0 12px; color: var(--text-main, #222); }
+h2 { margin: 0 0 24px; color: var(--heading); }
+h3 { margin: 28px 0 12px; color: var(--heading); }
 
 img[alt~="diagram"] { display: block; box-sizing: border-box; width: 100%; height: auto; max-height: 360px; object-fit: contain; margin: 0 auto 20px; padding: 12px; border-radius: 12px; background: #fff; }
 section.dense img[alt~="diagram"] { max-height: 210px; }
@@ -30,3 +34,31 @@ img[alt~="wide"] { display: block; max-width: 100%; max-height: 430px; margin: 0
 img[alt~="half"] { display: block; max-width: 100%; max-height: 290px; margin: 0 auto 16px; border-radius: 12px; }
 img[alt~="shot"] { height: 430px; margin: 0 8px 16px; border-radius: 8px; }
 p:has(img[alt~="shot"]) { text-align: center; }
+
+/* 두 단 배치. 가로 장에서 쓴다 */
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.cols h3 { margin-top: 0; }
+.cards > div { padding: 20px 24px; border-top: 2px solid var(--accent); border-radius: 0 0 8px 8px; background: var(--wash); }
+img[alt~="icon"] { width: 56px; vertical-align: middle; }
+img[alt~="quad"] { max-width: 23%; max-height: 430px; margin: 0 8px; border-radius: 8px; object-fit: contain; }
+p:has(img[alt~="quad"]) { text-align: center; }
+.cols img[alt~="wide"] { width: 100%; }
+
+/* 데모와 영상만 있는 장 */
+section.media { display: flex; flex-direction: column; justify-content: center; padding: 24px; }
+section.media > p { margin: 0; }
+section.media video { display: block; width: 100%; max-height: 100%; }
+section.media iframe { display: block; flex: 1; width: 100%; border: 0; border-radius: 12px; }
+section.media img[alt~="wide"] { max-height: 600px; margin: auto; }
+
+/* 자세히 보기의 공용 모양: overview 슬라이드를 따르고 어두운 색만 더한다. 배너는 따로 정한다 */
+section:not(.banner) { word-break: keep-all; }
+section:not(.banner) h2 { font-size: 41px; line-height: 1.15; letter-spacing: -0.035em; }
+section:not(.banner) li::marker { color: var(--accent); }
+section:not(.banner) a { color: var(--accent); text-underline-offset: 4px; }
+section:not(.banner) code { background: var(--wash); color: var(--heading); }
+section:not(.banner) table { background: light-dark(#fff, #1a2437); }
+section:not(.banner) table tr { background: transparent; }
+section:not(.banner) table tr:nth-child(2n) { background: light-dark(#f4f7fc, #1f2a40); }
+section:not(.banner) table th { background: var(--wash); color: var(--heading); text-align: left; }
+section:not(.banner) blockquote { padding: 7px 14px; border-left: 4px solid var(--accent); background: var(--wash); color: inherit; }

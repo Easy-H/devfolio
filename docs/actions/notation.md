@@ -6,7 +6,11 @@ marp: true
 theme: portfolio
 ---
 
-<!-- _class: dense -->
+<!-- _class: media -->
+
+<iframe src="https://chess-freak.github.io/notation/?repo=https://github.com/chess-freak/notation.git&amp;exclude=test/fixtures/**" title="notation 실행 화면" loading="lazy" allowfullscreen></iframe>
+
+---
 
 ## 개요
 
@@ -23,11 +27,13 @@ jobs:
     uses: chess-freak/notation/.github/workflows/structure.yml@main
 ```
 
+---
+
+## 실행 흐름
+
 ![diagram notation Action의 실행 흐름](../../img/diagrams/notation-flow.svg)
 
 ---
-
-<!-- _class: dense -->
 
 ## 설계에서 고려한 점
 
@@ -37,6 +43,8 @@ jobs:
 - **권한과 동시 실행:** 쓰기 권한은 부르는 저장소가 정하고, 같은 PR의 실행은 하나만 남겨 댓글이 겹치지 않게 했습니다.
 - **외부 입력:** 클래스와 파일 이름은 코드 블록으로 감싸 마크다운이나 멘션으로 해석되지 않게 했습니다.
 - **버전 일치:** 재사용 워크플로는 자신과 같은 커밋의 코드를 받아 빌드합니다.
+
+---
 
 ## 검증
 

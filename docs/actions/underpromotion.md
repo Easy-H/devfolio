@@ -6,7 +6,11 @@ marp: true
 theme: portfolio
 ---
 
-<!-- _class: dense -->
+<!-- _class: media -->
+
+<iframe src="https://chess-freak.github.io/underpromotion/" title="underpromotion 데모" loading="lazy" allowfullscreen></iframe>
+
+---
 
 ## 개요
 
@@ -20,17 +24,21 @@ jobs:
     uses: chess-freak/underpromotion/.github/workflows/build.yml@main
 ```
 
+---
+
+## 실행 흐름
+
 ![diagram underpromotion 워크플로의 실행 흐름](../../img/diagrams/underpromotion-flow.svg)
 
 ---
-
-<!-- _class: dense -->
 
 ## 설계에서 고려한 점
 
 - **빌드와 배포 분리:** `deploy: false`를 주면 배포하지 않고 만든 사이트를 아티팩트로 남깁니다.
 - **버전 일치:** 워크플로와 같은 커밋의 빌더를 받아 실행합니다. 정식 버전은 `v0` 태그, 아직 태그를 붙이지 않은 기능은 `main`으로 구분합니다.
 - **조용히 틀리지 않기:** 잘못 적은 설정이나 겹치는 주소는 빌드를 멈추고, 빠진 문서와 없는 파일은 경고합니다.
+
+---
 
 ## 검증
 

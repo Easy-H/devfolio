@@ -5,12 +5,30 @@ pages:
       - title: 소개
         source: docs/소개.md
         type: about
+      - title: 기술 스택
+        nav: false
+        source: docs/기술.md
+        type: text
       - title: 프로젝트
         source: docs/projects
         type: portfolio
         list: cards
         sort: oldest
       - title: GitHub Actions
+        nav: false
         source: docs/actions
         type: portfolio
+        list: icons
         sort: oldest
+      - title: 활동
+        type: timeline
+        items:
+          - { period: 2019, title: 제4회 컴퓨터공학과 소프트웨어 경진대회 우수상, description: 영남대학교 }
+          - { period: 2022, title: 오픈소스 SW개발 경진대회 알고리즘 부문 대상, description: 영남대학교 }
+          - { period: 2023년 2학기, title: 전공 강의지원 프로그램(자료구조) }
+          - { period: 2024년 1학기, title: 전공 강의지원 프로그램(알고리즘) }
+          - { period: 2024, title: 제2회 오픈소스 SW개발 경진대회 알고리즘 부문 최우수상, description: 영남대학교 }
+          - { period: 2024, title: 제3회 오픈소스 SW개발 경진대회 알고리즘 부문 우수상, description: 영남대학교 }
+      - title: 연락
+        source: docs/연락.md
+        type: text

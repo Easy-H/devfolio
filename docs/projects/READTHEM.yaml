@@ -1,7 +1,4 @@
-view: slide
-source:
-  - { src: ../../overview/image/readthem-home.png, layout: wide }
-  - { src: READTHEM.md, layout: tall }
+portrait: READTHEM-세로.md
 thumbnail: /img/projects/readthem.svg
 summary: "도서 리뷰 플랫폼 / Spring Boot, MySQL, Redis"
 social:
