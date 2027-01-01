@@ -61,11 +61,11 @@ style: |
 
 ### READTHEM.md
 
-allday-project 팀의 개발자 도서 리뷰 플랫폼입니다. 백엔드에서 인증 / 인가와 리뷰 / 찜 API를 분담했고, 검색 개선과 배포 장애를 다뤘습니다. MySQL FULLTEXT INDEX와 ngram을 적용해 100만 건 기준 검색 시간을 20초에서 400ms 이하로 줄였으며, Redis가 없는 배포 환경에서도 서비스가 동작하도록 fallback을 구성했습니다.
+개발자 도서 리뷰 플랫폼. 인증 / 인가와 리뷰 / 찜 API를 맡고, 도서 100만 건 기준 검색을 **20초 → 400ms 이하**로 개선했습니다.
 
 ### CrewOn
 
-오락실 팀의 GitHub 활동 기반 팀 매칭 플랫폼입니다. GitHub App 권한 인증, Webhook 기반 PR 동기화와 SSE 알림을 구현했습니다. 중복 이벤트와 토큰 만료를 서비스 흐름에 포함했고, SSE 재접속으로 Connection Pool이 소진된 장애를 분석해 장기 연결과 DB 자원의 생명주기를 분리했습니다.
+GitHub 활동 기반 팀 매칭 플랫폼. GitHub App 권한 인증, PR 동기화와 SSE 알림을 구현하고, 재접속 장애에서 장기 연결과 DB 자원을 분리했습니다.
 
 ## 기술 스택
 
@@ -84,7 +84,7 @@ allday-project 팀의 개발자 도서 리뷰 플랫폼입니다. 백엔드에�
 
 **팀 allday-project** / 2026.06–2026.08 / 백엔드 3명
 
-![h:280 READTHEM 서비스 홈의 도서 검색, 인기 도서와 리뷰](./image/readthem-home.png)
+![h:280 READTHEM 서비스 홈의 도서 검색, 인기 도서와 리뷰](../img/projects/readthem/readthem-home.png)
 
 *3차 프로젝트 발표자료 48쪽의 서비스 홈 화면.*
 
@@ -119,7 +119,7 @@ allday-project 팀의 개발자 도서 리뷰 플랫폼입니다. 백엔드에�
 
 ### 속도를 개선한 뒤 검색 누락을 확인
 
-![w:620 Java가 두 글자 토큰으로 분리되고 기본 stopword 때문에 누락되는 과정](./image/readthem-ngram.svg)
+![w:620 Java가 두 글자 토큰으로 분리되고 기본 stopword 때문에 누락되는 과정](../img/projects/readthem/readthem-ngram.svg)
 
 기존 LIKE 검색에서 보이던 `Java`가 FULLTEXT에서 0건이었습니다. 대소문자 문제를 의심했으나, 기본 stopword인 `a` 때문에 `ja`, `av`, `va`가 모두 제외됐습니다. 같은 MySQL 세션에서 stopword를 끄고 인덱스를 다시 만든 뒤 `Java` 검색이 정상화되는 것을 확인했습니다.
 
@@ -161,7 +161,7 @@ H2 테스트 / 로컬 환경에서 MySQL 전용 FULLTEXT 쿼리가 실패했습�
 
 **팀 오락실** / 2026.08–2026.09 / 백엔드 5명
 
-![h:280 CrewOn GitHub 저장소 관리 화면](./image/crewon-github-app.png)
+![h:280 CrewOn GitHub 저장소 관리 화면](../img/projects/crewon/crewon-github-app.png)
 
 *팀 시연 영상의 GitHub 저장소 관리 화면.*
 
@@ -207,7 +207,7 @@ H2 테스트 / 로컬 환경에서 MySQL 전용 FULLTEXT 쿼리가 실패했습�
 
 ## CrewOn / SSE 재접속 장애 대응
 
-![w:650 SSE timeout 이후 HikariCP 활성 연결이 0에서 10까지 증가한 관측 시점](./image/crewon-sse-timeline.svg)
+![w:650 SSE timeout 이후 HikariCP 활성 연결이 0에서 10까지 증가한 관측 시점](../img/projects/crewon/crewon-sse-timeline.svg)
 
 *장애 기록에서 재구성한 관측 시점. 시각은 KST이며, active는 HikariCP 활성 연결 수입니다.*
 

@@ -10,35 +10,34 @@
 
 ```
 configure.yaml        사이트 이름, 이메일, 색
-themes/portfolio.css  슬라이드의 Marp 테마
+themes/portfolio-overview.css  프로젝트 글의 Marp 테마
+themes/portfolio.css  이전 슬라이드 테마
 page.yaml             첫 화면의 구역
 docs/
 ├ 소개.md
 ├ 기술.md             첫 화면의 기술 스택 배지
 ├ actions/            GitHub Actions를 만든 프로젝트
 └ projects/
-  ├ CrewOn.md         가로용 글. 파일 이름이 주소가 된다
-  ├ CrewOn-세로.md    세로용 글
-  └ CrewOn.yaml       세로용 지정, 썸네일, 카드 문구, 버튼
-img/                  아이콘, 썸네일, 흐름 그림
+  ├ CrewOn.md         글. 파일 이름이 주소가 된다
+  └ CrewOn.yaml       썸네일, 카드 문구, 버튼
+img/                  그림. 글의 배너, 썸네일, 흐름 그림은 img/projects/글이름/에 모은다
 video/                슬라이드의 시연 영상
 overview/             전체 요약 포트폴리오와 그림. 글은 사이트에 나오지 않는다
 ```
 
 ## 프로젝트 추가하기
 
-`docs/projects/`나 `docs/actions/`에 다음 파일을 만듭니다. 글은 16:9 가로 슬라이드와 A4 세로 슬라이드 두 벌로 씁니다. 화면 방향에 맞는 쪽이 보입니다.
+`docs/projects/`나 `docs/actions/`에 `글이름.md`와 `글이름.yaml`을 만듭니다. 글은 16:9 슬라이드 한 벌만 씁니다. 상세 화면은 `banner` 그림을 제목 뒤에 두고, 모든 장을 글로 이어 보여줍니다. `marp: true`, `theme: devfolio-overview`, `size: 16:9`를 적고 `---`로 장을 나눕니다.
 
-- `글이름.md`: 가로용. 상세 설명이며 검색과 인쇄에도 씁니다.
-- `글이름-세로.md`: 세로용. 맨 위에 `size: a4`를 함께 적습니다.
-- `글이름.yaml`: `portrait: 글이름-세로.md`
-
-두 문서 모두 `marp: true`와 `theme: portfolio`를 적고 `---`로 장을 나눕니다. 내용을 고치면 두 파일을 함께 고칩니다.
-
-- 데모와 영상은 첫 장에 `<!-- _class: media -->`를 적고 `<iframe>`이나 `<video>`를 넣습니다.
-- 장에서 넘친 글은 잘립니다. 글이 많은 장은 맨 위에 `<!-- _class: dense -->`를 적어 글자를 줄입니다.
-- 가로 장에서 두 단은 `<div class="cols">` 안에 `<div>` 두 개를 놓습니다. 테두리를 두르려면 `cols cards`를 씁니다.
-- 그림 크기는 alt에 `diagram`, `half`, `wide`를 적어 정합니다.
+- 첫 장: `<!-- _class: project intro lead -->`(웹 데모는 `intro wide`)와 `_paginate: false`. `# 제목`, 한 줄 설명, `<div class="cols">`의 화면과 정보를 한 장에 둡니다.
+- 본문 장 위의 프로젝트 이름은 front matter의 `header`에 `title`과 같은 이름을 적으면 붙습니다. 장마다 적지 않습니다.
+- 배너 그림은 `글이름.yaml`에 `banner: ../../img/projects/글이름/banner.png`로 적습니다. 첫 장의 `# 제목`은 배너와 겹치므로 글에서 `style.css`가 숨깁니다.
+- 배너 그림: 1280×640. 왼쪽은 밝은 바탕색으로 비우고 그림은 오른쪽 가운데에 둡니다. `img/projects/글이름/banner.png`에 저장합니다. 어두운 바탕을 쓰려면 `style.css`의 배너 글자색도 고칩니다.
+- 본문 장: `**프로젝트 이름**` 다음에 `## 장 제목`을 적습니다. 머리표는 글로 볼 때 숨습니다.
+- 카드 두 개는 `<div class="cols cards">` 안에 `<div>` 두 개를 놓습니다.
+- 장에서 넘친 글은 잘립니다. 글이 많은 장은 `<!-- _class: compact -->`를 적습니다.
+- 그림 크기는 alt에 `diagram`, `half`, `timeline`을 적어 정합니다.
+- 글로 보기에는 Marp 테마가 적용되지 않습니다. 새 배치를 만들면 `style.css`의 `.deck-reading` 규칙도 함께 고칩니다.
 
 자세한 설정은 빌더의 [글 쓰기](https://github.com/chess-freak/underpromotion/blob/main/docs/beta/writing.md) 문서에 있습니다.
 
@@ -49,3 +48,15 @@ push하기 전에 결과를 확인합니다. Node.js 22 이상과 인터넷 연�
 ```bash
 npx github:chess-freak/underpromotion preview
 ```
+
+## 모아보기와 PDF
+
+`/projects/all/`은 대표 프로젝트를 이어 읽는 제출용 페이지입니다. 메뉴에는 없고 주소로만 엽니다. 오른쪽 아래의 PDF 버튼은 지금 보는 모양(문서 A4 세로 / 슬라이드)을 내려받으며, PDF는 배포할 때 만듭니다.
+
+표지처럼 글에 없는 장은 `docs/submit/`에 Marp 문서로 두고 `page.yaml`의 `sources`에 순서대로 적습니다. 웹에서만 보여줄 장은 `_class`에 `web-only`를 붙이면 모아보기에서 빠집니다. 프로젝트 수치나 기술이 바뀌면 `docs/submit/`의 요약도 함께 고칩니다.
+
+- 실을 글과 순서는 `page.yaml`의 `sources`에서 고릅니다.
+- 특정 장을 빼려면 그 장의 `_class`에 이름을 더하고 `exclude: [이름]`에 적습니다.
+- 인쇄에는 `iframe`이 나오지 않으므로 `data-poster`에 대신 보일 그림을 적습니다. 적지 않으면 제목과 주소가 나옵니다.
+
+`list: collection`은 빌더의 아직 출시되지 않은 main 기능입니다. 출시되면 `.github/workflows/site.yml`을 출시 버전의 SHA로 바꿉니다.

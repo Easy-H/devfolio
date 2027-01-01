@@ -1,0 +1,130 @@
+/* @theme devfolio-overview */
+/* overview 발표형의 style을 옮기고 어두운 색을 더한 것. 인용으로 만든 카드는 div(.cards)로 바꿨다 */
+@import 'default';
+
+section {
+  align-content: start;
+  padding: 65px 72px;
+  color: light-dark(#162942, #e4eaf5);
+  background: light-dark(#f7f9fc, #151d2c);
+  border-top: 7px solid light-dark(#28645e, #76d3ad);
+  font-family: Paperlogy, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-size: 25px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+h1, h2 { color: light-dark(#142845, #f1f5fc); line-height: 1.16; }
+h1 { font-size: 64px; margin: 0 0 24px; }
+h2 { font-size: 42px; margin: 0 0 18px; }
+p, ul { margin: 12px 0; }
+li + li { margin-top: 10px; }
+a { color: light-dark(#155c55, #76d3ad); overflow-wrap: anywhere; }
+a[href^="https://"] { font-size: 18px; }
+img[src$="/github.svg"] { vertical-align: -0.12em; margin-right: 3px; }
+section::after { color: light-dark(#526783, #93a2b8); font-size: 19px; }
+blockquote { margin: 18px 0; padding: 10px 17px; border-left: 4px solid light-dark(#28645e, #76d3ad); background: light-dark(#e6f1ee, #1d3430); color: inherit; }
+blockquote p { margin: 0; }
+blockquote::before, blockquote::after { content: none; }
+p:has(> img:only-child) { margin: 14px 0 10px; text-align: center; }
+p:has(> img:only-child) img { display: block; margin-inline: auto; max-width: 100%; object-fit: contain; }
+p:has(> img:only-child) + p > em:only-child { display: block; text-align: center; font-size: 17px; color: light-dark(#526783, #93a2b8); }
+section.case-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 24px;
+  align-content: start;
+}
+section.case-columns > :is(h2, p) { grid-column: 1 / -1; margin: 0; }
+section.case-columns > p:has(> img) { margin: 4px 0; }
+.cards > div {
+  min-width: 0;
+  margin: 0;
+  padding: 17px 19px 20px;
+  border: 1px solid light-dark(#d8e1ec, #33415c);
+  border-top: 4px solid light-dark(#28645e, #76d3ad);
+  background: light-dark(#fff, #1a2437);
+  font-size: 23px;
+}
+.cards > div h3 {
+  margin: 0 0 9px;
+  color: light-dark(#28645e, #76d3ad);
+  font-size: 26px;
+}
+.cards > div p + p { margin-top: 12px; }
+.cards > div ol { margin: 0; padding-left: 28px; }
+.cards > div ol li + li { margin-top: 8px; }
+table { display: table; width: 100%; font-size: 23px; background: light-dark(white, #1a2437); }
+th { background: light-dark(#e5edf8, #22304a); color: light-dark(#142845, #f1f5fc); text-align: left; }
+th, td { padding: 9px 12px; vertical-align: top; }
+
+/* 여기부터는 overview에 없는 것 */
+section { color-scheme: inherit; justify-content: flex-start; --accent: light-dark(#28645e, #76d3ad); --wash: light-dark(#e6f1ee, #1d3430);
+  --fgColor-default: light-dark(#162942, #e4eaf5); --fgColor-accent: var(--accent); --bgColor-muted: var(--wash); --bgColor-neutral-muted: var(--wash);
+  --borderColor-default: light-dark(#d8e1ec, #33415c); }
+li::marker { color: var(--accent); }
+h3 { color: light-dark(#142845, #f1f5fc); }
+code { background: var(--wash); color: light-dark(#142a47, #e4eaf5); }
+table tr { background: transparent; }
+table tr:nth-child(2n) { background: light-dark(#f4f7fc, #1f2a40); }
+table th, table td { border-color: light-dark(#d8e1ec, #33415c); }
+/* 머리표: front matter의 header(글 제목)를 장 맨 위의 흐름에 놓는다. 첫 장에는 두지 않는다 */
+section > header { position: static; align-self: flex-start; grid-column: 1 / -1; margin: 0 0 12px; color: light-dark(#28645e, #76d3ad); font-size: 19px; font-weight: 700; line-height: 36px; }
+section.lead > header { display: none; }
+/* 소개 장 */
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.cards > div h3 { margin-top: 0; }
+section.intro { align-content: center; padding-block: 34px; font-size: 20px; }
+section.intro .cols { grid-template-columns: 550px minmax(0, 1fr); gap: 38px; }
+section.intro.wide .cols { grid-template-columns: 640px minmax(0, 1fr); gap: 34px; }
+section.intro h2 { margin: 0 0 14px; }
+section.intro li + li { margin-top: 4px; }
+section.intro img, section.intro video { display: block; box-sizing: border-box; width: 100%; max-height: 395px; object-fit: contain; border-radius: 8px; }
+section.intro video { aspect-ratio: 16 / 9; background: #000; }
+section.intro video + p { margin-top: 12px; }
+section.intro video + p img { max-height: 210px; }
+section.intro .demo-fit { position: relative; width: 640px; height: 420px; overflow: hidden; border-radius: 9px; background: #000; }
+section.intro .demo-fit > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* 그림 */
+img[alt~="diagram"] { display: block; box-sizing: border-box; width: 100%; max-height: 360px; object-fit: contain; margin: 8px auto 14px; padding: 10px; border-radius: 8px; background: light-dark(transparent, #fff); }
+img[alt~="timeline"] { display: block; box-sizing: border-box; width: 100%; max-height: 176px; object-fit: contain; margin: 0 auto; border-radius: 8px; background: light-dark(transparent, #fff); }
+img[alt~="half"] { display: block; max-width: 100%; max-height: 290px; margin: 0 auto 12px; border-radius: 8px; }
+.cols img[alt~="diagram"] { max-height: 380px; }
+section.compact { font-size: 21px; }
+section.compact img[alt~="diagram"] { max-height: 190px; margin: 0 auto 10px; }
+section.compact .cards > div { font-size: 20px; }
+
+.case-metric { border-left: 4px solid light-dark(#28645e, #76d3ad); padding: 10px 16px; background: light-dark(#e6f1ee, #1d3430); }
+.case-metric strong { display: inline-block; font-size: 1.85em; line-height: 1.15; }
+.case-metric span { font-size: 0.83em; }
+
+/* 16:9 상세본의 제목, 표, 코드와 미디어 공통 규칙 */
+section { --frame-radius: 8px; }
+section:not(.hero, .intro, .project, .cover) h2 { font-size: 42px; line-height: 1.16; }
+section:not(.hero) :is(h2, h3) { overflow-wrap: anywhere; }
+section :is(th, td, li, a) > code { overflow-wrap: anywhere; }
+section pre { max-width: 100%; }
+section img, section video { max-width: 100%; }
+/* 인쇄와 모아보기에서는 iframe 대신 data-poster 그림이 나온다 */
+section .demo-fit > .iframe-print, section .demo-fit > .iframe-still { width: 100%; height: 100%; }
+section .demo-fit > .iframe-print img, section .demo-fit > .iframe-still img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+section .demo-fit:has(> .iframe-still) { background: transparent; }
+@media print { section .demo-fit { background: transparent !important; } }
+
+/* 첫 장: overview의 프로젝트 장처럼 제목과 한 줄 설명 아래에 화면과 정보를 둔다 */
+section.project.lead { padding: 40px 64px; }
+section.project.lead h1 { margin: 0 0 4px; font-size: 52px; }
+section.project.lead h1 + p { margin: 0 0 22px; font-size: 23px; color: light-dark(#526783, #93a2b8); }
+section.project.lead .cols { width: 100%; }
+/* 영상과 화면을 세로로 둘 때는 제목 아래에 들어가게 낮춘다 */
+section.project.lead .cols video { max-height: 270px; }
+section.project.lead .cols:has(video) img { max-height: 180px; }
+
+/* 제출용 모아보기의 표지 (docs/submit) */
+section.cover { color-scheme: dark; align-content: center; background: #14243b; color: #e1edf9; border-color: #74cbbc; }
+section.cover h1 { color: #fff; }
+section.cover h2 { color: #aee2d8; font-size: 32px; }
+section.cover a { color: #abebe0; }
+section.cover img[src$="/github.svg"], section.cover img[src$="/mail.svg"] { filter: brightness(0) invert(1); }
+
+/* 인쇄와 PDF에서는 재생 바를 빼고 poster만 남긴다 */
+@media print { video::-webkit-media-controls { display: none !important; } }

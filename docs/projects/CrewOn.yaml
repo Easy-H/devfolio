@@ -1,5 +1,5 @@
-portrait: CrewOn-세로.md
-thumbnail: /img/projects/crewon.svg
+banner: ../../img/projects/crewon/banner.png
+thumbnail: /img/projects/crewon/crewon.svg
 summary: "팀 매칭 플랫폼 / Spring Boot, PostgreSQL, Redis"
 social:
   - title: github

@@ -1,46 +1,67 @@
 ---
 title: READTHEM.md
+header: READTHEM.md
 date: 2026-08-01
 tags: [팀 프로젝트, 백엔드]
 marp: true
-theme: portfolio
+theme: devfolio-overview
+size: 16:9
+paginate: true
 ---
 
-<!-- _class: media -->
+<!-- _class: project intro lead -->
+<!-- _paginate: false -->
 
-![wide READTHEM 서비스 홈](../../overview/image/readthem-home.png)
+# READTHEM.md
+
+개발자를 위한 도서 리뷰 플랫폼입니다.
+
+<div class="cols">
+<div>
+
+![wide READTHEM 서비스 홈](../../img/projects/readthem/readthem-home.png)
+
+</div>
+<div>
+
+## 도서 검색 성능 개선
+
+<p class="case-metric"><strong>20초 → 400ms 이하</strong><br><span>도서 100만 건 / 운영 환경 / 키워드 5개로 같은 검색 API 반복 요청</span></p>
+
+`LIKE '%keyword%'` 검색이 데이터가 늘수록 느려져 MySQL FULLTEXT + ngram으로 바꿨습니다.
+
+- **기간:** 2026.06 ~ 2026.08
+- **팀:** allday-project (백엔드 3명)
+- **담당:** 인증 / 인가, GitHub 소셜 로그인, 리뷰 / 찜 API
+- **개선:** FULLTEXT 도서 검색, fallback 트랜잭션 분리, Redis 미배포 대응
+- **기술:** Java, Kotlin, Spring Boot, Spring Security, MySQL, Redis, GitHub Actions
+- **링크:** [서비스](https://readthem.allday-project.xyz) / [Java 초기 개발](https://github.com/prgrms-be-devcourse/NBE10-12-2-ADP) / [Kotlin 이전 및 추가 개발](https://github.com/prgrms-be-devcourse/NBE10-12-3-ADP)
+
+</div>
+</div>
 
 ---
 
-## READTHEM.md
-
-> 개발자를 위한 도서 리뷰 플랫폼
-
-- 기간: 2026.06 ~ 2026.08
-- 팀: allday-project (백엔드 3명)
-- 담당: 인증 / 인가, GitHub 소셜 로그인, 리뷰 / 찜 API
-- 개선: FULLTEXT 도서 검색, fallback 트랜잭션 분리, Redis 미배포 대응
-- 기술: Java, Kotlin, Spring Boot, Spring Security, MySQL, Redis, GitHub Actions
-- 링크: [서비스](https://readthem.allday-project.xyz) / [Java 초기 개발](https://github.com/prgrms-be-devcourse/NBE10-12-2-ADP) / [Kotlin 이전 및 추가 개발](https://github.com/prgrms-be-devcourse/NBE10-12-3-ADP)
-
----
+<!-- _class: web-only -->
 
 ## 백엔드 구성
 
 <div class="cols">
 <div>
 
-![diagram READTHEM 백엔드 구성](../../img/diagrams/readthem-backend.svg)
+![diagram READTHEM 백엔드 구성](../../img/projects/readthem/readthem-backend.svg)
 
 </div>
 <div>
 
-![diagram READTHEM 배포 구성도](../../overview/image/readthem-deployment.png)
+![diagram READTHEM 배포 구성도](../../img/projects/readthem/readthem-deployment.png)
 
 </div>
 </div>
 
 ---
+
+<!-- _class: web-only -->
 
 ## 검색 방식 선택
 
@@ -50,10 +71,12 @@ theme: portfolio
 |---|---|
 | `LIKE 'keyword%'` | 일반 인덱스를 쓸 수 있지만 제목 첫 단어부터 기억해야 함 |
 | `LIKE '%keyword%'` | 어느 위치든 찾지만 대용량에서 느림 |
-| FULLTEXT + ngram | MySQL 기능만으로 부분 검색과 성능 개선 가능. 검색 누락은 따로 검증 필요 |
+| **FULLTEXT + ngram (선택)** | MySQL 기능만으로 부분 검색과 성능 개선 가능. 검색 누락은 따로 검증 필요 |
 | 별도 검색 기술(Groonga 등) | 확장성은 있지만 현재 규모에서는 운영 / 학습 / 연동 비용이 큼 |
 
 ---
+
+<!-- _class: compact web-only -->
 
 ## 적용한 검색 쿼리와 결과
 
@@ -87,9 +110,11 @@ ORDER BY MATCH(b.title, b.authors, b.publisher)
 
 ---
 
+<!-- _class: compact -->
+
 ## 검색 시간을 줄인 뒤에도 검색 품질을 검증
 
-![diagram Java가 ngram으로 나뉜 뒤 기본 stopword로 제외되는 과정](../../overview/image/readthem-ngram.svg)
+![diagram Java가 ngram으로 나뉜 뒤 기본 stopword로 제외되는 과정](../../img/projects/readthem/readthem-ngram.svg)
 
 <div class="cols cards">
 <div>
@@ -114,11 +139,11 @@ LIKE에서는 나오던 `Java`가 FULLTEXT에서는 0건이었습니다.
 
 ---
 
-<!-- _class: dense -->
+<!-- _class: compact -->
 
-## 검색 fallback의 트랜잭션 분리
+## 검색 fallback의 트랜잭션 경계 분리
 
-![diagram 검색 fallback의 트랜잭션 분리 전후](../../img/diagrams/readthem-fallback.svg)
+![diagram 검색 fallback의 트랜잭션 분리 전후](../../img/projects/readthem/readthem-fallback.svg)
 
 H2 환경에서 MySQL 전용 FULLTEXT 쿼리가 실패했습니다. 제목을 다시 조회하는 데는 성공했지만 최종 응답은 실패했습니다.
 
@@ -170,16 +195,20 @@ H2 환경에서 MySQL 전용 FULLTEXT 쿼리가 실패했습니다. 제목을 �
 
 ---
 
+<!-- _class: web-only -->
+
 ## 코드 리뷰 자동화
 
 - 사용하던 Gemini 코드 리뷰 액션은 PR에서 변경된 파일만 참조해, 리팩토링 규칙 문서를 읽지 못했음
 - 참조할 문서의 내용을 리뷰 설정 파일 뒤에 덧붙이는 composite action을 만들어 해결함
 - PR 본문에 `Review Refactoring`을 적으면 규칙 문서와 아키텍처 문서를 덧붙임
-![diagram 리뷰 설정에 참조 문서를 덧붙이는 흐름](../../img/diagrams/readthem-review.svg)
+![diagram 리뷰 설정에 참조 문서를 덧붙이는 흐름](../../img/projects/readthem/readthem-review.svg)
 
 - [PR #29](https://github.com/prgrms-be-devcourse/NBE10-12-3-ADP/pull/29)
 
 ---
+
+<!-- _class: web-only -->
 
 ## 트러블슈팅 기록
 

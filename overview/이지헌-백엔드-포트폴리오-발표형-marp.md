@@ -73,12 +73,13 @@ style: |
     object-position: left center;
   }
   section.readthem-intro {
-    align-content: end;
-    padding-bottom: 0;
+    align-content: center;
+    padding-top: 44px;
+    padding-bottom: 44px;
   }
   section.readthem-intro > p:has(> img) img {
-    max-height: 440px;
-    border-radius: 8px 8px 0 0;
+    max-height: 392px;
+    border-radius: 8px;
   }
   section.project-intro > blockquote {
     grid-area: 2 / 2;
@@ -129,6 +130,9 @@ style: |
   table { display: table; width: 100%; font-size: 23px; background: white; }
   th { background: #e5edf8; color: #142845; text-align: left; }
   th, td { padding: 9px 12px; vertical-align: top; }
+  .case-metric { border-left: 4px solid light-dark(#28645e, #76d3ad); padding: 10px 16px; background: light-dark(#e6f1ee, #1d3430); }
+  .case-metric strong { display: inline-block; font-size: 1.85em; line-height: 1.15; }
+  .case-metric span { font-size: 0.83em; }
 ---
 
 <!-- _class: cover -->
@@ -162,7 +166,7 @@ style: |
 
 ## READTHEM.md **개발자를 위한 도서 리뷰 플랫폼**
 
-![READTHEM 서비스 홈의 도서 검색, 인기 도서와 리뷰](./image/readthem-home.png)
+![READTHEM 서비스 홈의 도서 검색, 인기 도서와 리뷰](../img/projects/readthem/readthem-home.png)
 
 > **팀**　allday-project  
 > **개발 기간**　2026.06–2026.08  
@@ -185,8 +189,7 @@ style: |
 
 ## 전체 텍스트 인덱스로 도서 검색 개선
 
-> 도서 정보 100만 건 기준 **20초 → 400ms 이하**.
-> 운영 환경에서 5개 키워드로 같은 검색 API를 반복 호출해 측정했습니다.
+<p class="case-metric"><strong>20초 → 400ms 이하</strong><br><span>도서 100만 건 / 운영 환경 / 키워드 5개로 같은 검색 API 반복 요청</span></p>
 
 - 제목 중간의 단어만 기억해도 책을 찾을 수 있어야 했습니다.
 - 제목 / 저자 / 출판사에 MySQL FULLTEXT INDEX와 ngram 파서를 적용했습니다.
@@ -200,7 +203,7 @@ style: |
 
 ## 검색 시간을 줄인 뒤에도 검색 품질을 검증
 
-![w:800 Java 검색어가 ngram으로 쪼개진 뒤 기본 stopword로 제외되는 과정](./image/readthem-ngram.svg)
+![w:800 Java 검색어가 ngram으로 쪼개진 뒤 기본 stopword로 제외되는 과정](../img/projects/readthem/readthem-ngram.svg)
 
 > ### 검색 누락
 >
@@ -267,7 +270,7 @@ H2에서 MySQL 전용 검색 쿼리가 실패했습니다.
 
 ## CrewOn **GitHub 활동 기반 팀 매칭 플랫폼**
 
-![CrewOn GitHub 저장소 관리 화면](./image/crewon-github-app.png)
+![CrewOn GitHub 저장소 관리 화면](../img/projects/crewon/crewon-github-app.png)
 
 > **팀**　오락실  
 > **개발 기간**　2026.08–2026.09  
@@ -324,7 +327,7 @@ H2에서 MySQL 전용 검색 쿼리가 실패했습니다.
 
 ## SSE 재접속과 DB 연결 풀 소진
 
-![w:835 SSE 재접속 장애 때 활성 DB 연결이 0개에서 10개까지 늘어난 관측 시점](./image/crewon-sse-timeline.svg)
+![w:835 SSE 재접속 장애 때 활성 DB 연결이 0개에서 10개까지 늘어난 관측 시점](../img/projects/crewon/crewon-sse-timeline.svg)
 
 _장애 기록에서 확인한 시각(KST). active는 HikariCP의 활성 DB 연결 수입니다._
 

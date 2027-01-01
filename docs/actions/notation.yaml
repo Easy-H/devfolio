@@ -1,5 +1,5 @@
-portrait: notation-세로.md
-thumbnail: /img/actions/notation-logo.png
+banner: ../../img/projects/notation/banner.png
+thumbnail: /img/projects/notation/notation-logo.png
 summary: "GitHub Action&#10;PR 클래스 구조 변화 요약"
 social:
   - title: github

@@ -1,5 +1,5 @@
-portrait: READTHEM-세로.md
-thumbnail: /img/projects/readthem.svg
+banner: ../../img/projects/readthem/banner.png
+thumbnail: /img/projects/readthem/readthem.svg
 summary: "도서 리뷰 플랫폼 / Spring Boot, MySQL, Redis"
 social:
   - title: github

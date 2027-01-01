@@ -1,6 +1,7 @@
 {
   "markdown.marp.themes": [
     "./overview/backend-portfolio-document.css",
-    "./themes/portfolio.css"
+    "./themes/portfolio.css",
+    "./themes/portfolio-overview.css"
   ]
 }
