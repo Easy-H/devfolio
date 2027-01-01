@@ -12,6 +12,7 @@
 configure.yaml        사이트 이름, 이메일, 색
 themes/portfolio-overview.css  프로젝트 글의 Marp 테마
 themes/portfolio.css  이전 슬라이드 테마
+themes/portfolio-submit.css  모아보기 슬라이드의 테마
 page.yaml             첫 화면의 구역
 docs/
 ├ 소개.md
@@ -51,12 +52,14 @@ npx github:chess-freak/underpromotion preview
 
 ## 모아보기와 PDF
 
-`/projects/all/`은 대표 프로젝트를 이어 읽는 제출용 페이지입니다. 메뉴에는 없고 주소로만 엽니다. 오른쪽 아래의 PDF 버튼은 지금 보는 모양(문서 A4 세로 / 슬라이드)을 내려받으며, PDF는 배포할 때 만듭니다.
+`/overview/`은 대표 프로젝트를 이어 읽는 제출용 페이지입니다. 메뉴에는 없고 주소로만 엽니다. 오른쪽 아래의 PDF 버튼은 지금 보는 모양(문서 A4 세로 / 슬라이드)을 내려받으며, PDF는 배포할 때 만듭니다.
 
-표지처럼 글에 없는 장은 `docs/submit/`에 Marp 문서로 두고 `page.yaml`의 `sources`에 순서대로 적습니다. 웹에서만 보여줄 장은 `_class`에 `web-only`를 붙이면 모아보기에서 빠집니다. 프로젝트 수치나 기술이 바뀌면 `docs/submit/`의 요약도 함께 고칩니다.
+모아보기의 장은 `docs/submit/`에 표지(`cover.md`)와 프로젝트별 파일로 둡니다. 슬라이드 모양은 `themes/portfolio-submit.css`, 문서 모양은 `style.css`의 `모아보기` 규칙이 정합니다. 프로젝트 내용이 바뀌면 `docs/projects/`의 상세 글과 함께 고칩니다.
 
 - 실을 글과 순서는 `page.yaml`의 `sources`에서 고릅니다.
-- 특정 장을 빼려면 그 장의 `_class`에 이름을 더하고 `exclude: [이름]`에 적습니다.
-- 인쇄에는 `iframe`이 나오지 않으므로 `data-poster`에 대신 보일 그림을 적습니다. 적지 않으면 제목과 주소가 나옵니다.
+- 문서에만 넣을 설명은 장에 HTML 주석(발표자 노트)으로 적습니다. 그 설명이 대신하는 슬라이드 글은 `<div class="slide-only">`로 감쌉니다. 주석의 글은 `/overview/`의 문서 화면과 문서 PDF에 그대로 나오므로, 메모는 적지 않습니다.
+- 장 머리의 프로젝트 이름은 `<p class="eyebrow">`로 적습니다. 문서에서는 빠집니다.
+- 프로젝트 첫 장의 개요는 슬라이드용 인용과 문서용 표(`<div class="doc-only">`)를 따로 적습니다. 팀, 기간, 담당이나 링크가 바뀌면 둘 다 고칩니다.
+- 문서에서 새 쪽으로 시작할 장은 `<p class="eyebrow page-start">`로 적습니다.
 
 `list: collection`은 빌더의 아직 출시되지 않은 main 기능입니다. 출시되면 `.github/workflows/site.yml`을 출시 버전의 SHA로 바꿉니다.

@@ -36,12 +36,12 @@ pages:
         source: docs/연락.md
         type: text
   # 대표 프로젝트를 이어 읽고 PDF로 내려받는 제출용 페이지. 메뉴에는 없다.
-  # 표지와 대표 프로젝트 표는 docs/submit/에 있고, web-only 장은 뺀다.
-  - link: /projects/all/
-    title: 백엔드 포트폴리오
+  # 장은 모두 docs/submit/에 프로젝트별로 있다. 주석(발표자 노트)은 문서에만 보인다.
+  - link: /overview/
+    title: 백엔드 개발자 이지헌
     nav: false
     sections:
-      - sources: [docs/submit/cover.md, docs/projects/READTHEM.md, docs/projects/CrewOn.md]
+      - sources: [docs/submit/cover.md, docs/submit/readthem.md, docs/submit/crewon.md]
         type: portfolio
         list: collection
-        exclude: [web-only]
+        notes: true

@@ -1,0 +1,136 @@
+/* @theme devfolio-submit */
+/* 제출용 모아보기(docs/submit/)의 슬라이드. overview/ 발표형의 스타일을 옮겼다 */
+@import "default";
+
+section {
+  align-content: start;
+  padding: 65px 72px;
+  color: #162942;
+  background: #f7f9fc;
+  border-top: 7px solid #28645e;
+  font-family: Paperlogy, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-size: 25px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+h1, h2 { color: #142845; line-height: 1.16; }
+h1 { font-size: 64px; margin: 0 0 24px; }
+h2 { font-size: 42px; margin: 0 0 18px; }
+p, ul { margin: 12px 0; }
+li + li { margin-top: 10px; }
+a { color: #155c55; overflow-wrap: anywhere; }
+a[href^="https://"] { font-size: 18px; }
+img[src$="/github.svg"] { vertical-align: -0.12em; margin-right: 3px; }
+section::after { color: #526783; font-size: 19px; }
+section.cover { align-content: center; background: #14243b; color: #e1edf9; border-color: #74cbbc; }
+section.cover h1 { color: #fff; }
+section.cover h2 { color: #aee2d8; font-size: 32px; }
+section.cover a { color: #abebe0; }
+section.cover img[src$="/github.svg"], section.cover img[src$="/mail.svg"] { filter: brightness(0) invert(1); }
+section > p.eyebrow { color: #28645e; font-size: 19px; font-weight: 700; }
+blockquote { margin: 18px 0; padding: 10px 17px; border-left: 4px solid #28645e; background: #e6f1ee; color: inherit; }
+blockquote p { margin: 0; }
+blockquote::before, blockquote::after { content: none; }
+p:has(> img:only-child) { margin: 14px 0 10px; text-align: center; }
+p:has(> img:only-child) img { display: block; margin-inline: auto; max-width: 100%; object-fit: contain; }
+p:has(> img:only-child) + p > em:only-child { display: block; text-align: center; font-size: 17px; color: #526783; }
+section.project-intro {
+  display: grid;
+  grid-template-columns: 550px minmax(0, 1fr);
+  column-gap: 38px;
+  align-content: center;
+  align-items: start;
+}
+section.project-intro > h2 {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  margin: 0 0 30px;
+  font-size: 57px;
+}
+section.project-intro > h2 strong {
+  color: #526783;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+section.project-intro > p:has(> img) {
+  grid-area: 2 / 1;
+  margin: 0;
+  text-align: start;
+}
+section.project-intro > p:has(> img) img {
+  display: block;
+  margin: 0;
+  max-width: 100%;
+  max-height: 395px;
+  border-radius: 8px;
+  object-fit: contain;
+  object-position: left center;
+}
+section.readthem-intro {
+  align-content: center;
+  padding-top: 44px;
+  padding-bottom: 44px;
+}
+section.readthem-intro > p:has(> img) img {
+  max-height: 392px;
+  border-radius: 8px;
+}
+section.project-intro blockquote {
+  grid-area: 2 / 2;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 21px;
+}
+section.project-intro blockquote p { margin: 0 0 13px; }
+section.project-intro blockquote strong { color: #28645e; }
+section.project-intro blockquote ul {
+  margin: 4px 0 0;
+  padding: 11px 0 0;
+  list-style: none;
+  border-top: 1px solid #cedae6;
+  font-size: 17px;
+  line-height: 1.35;
+}
+section.project-intro li + li { margin-top: 5px; }
+section.project-intro li a { font-size: 16px; }
+section.case-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 24px;
+  align-content: start;
+}
+section.case-columns > :is(h2, p), section.case-columns > .slide-only > p { grid-column: 1 / -1; margin: 0; }
+section.case-columns > p:has(> img) { margin: 4px 0; }
+section.case-columns blockquote {
+  min-width: 0;
+  margin: 0;
+  padding: 17px 19px 20px;
+  border: 1px solid #d8e1ec;
+  border-top: 4px solid #28645e;
+  background: #fff;
+  font-size: 23px;
+}
+section.case-columns blockquote h3 {
+  margin: 0 0 9px;
+  color: #28645e;
+  font-size: 26px;
+}
+section.case-columns blockquote p + p { margin-top: 12px; }
+section.case-columns blockquote ol { margin: 0; padding-left: 28px; }
+section.case-columns blockquote ol li + li { margin-top: 8px; }
+table { display: table; width: 100%; font-size: 23px; background: white; }
+th { background: #e5edf8; color: #142845; text-align: left; }
+th, td { padding: 9px 12px; vertical-align: top; }
+/* 수치는 상자 없이 본문 크기의 굵은 글씨로 둔다 */
+.case-metric span { display: block; color: #526783; font-size: 0.83em; }
+.case-metric br { display: none; }
+/* 슬라이드에만 두는 짧은 글. 문서에서는 주석의 긴 설명이 대신한다 */
+div.slide-only { display: contents; }
+/* 문서에만 두는 개요 표 */
+div.doc-only { display: none; }

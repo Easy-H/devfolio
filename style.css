@@ -85,14 +85,6 @@
 /* 밝은 배너는 모아보기에서 접힐 때도 흰 쪽으로 옅게 한다 */
 .full-entry .deck-cover--image { --veil: #fff; }
 
-/* 모아보기의 PDF */
-@media print and (orientation: portrait) {
-  /* 좁은 화면용 1단이면 덩어리가 커져 제목만 남은 쪽이 생긴다 */
-  .deck-reading .cols.cols:has(.demo-fit), .deck-reading .cols.cols:has(video), .deck-reading .cols.cols:has(img[src*="screen"]) { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 18px; }
-  .deck-reading .cols video, .deck-reading .cols img { max-height: 300px; object-fit: contain; }
-  .full-entry > .deck-cover { break-after: avoid; }
-}
-
 /* 제출용 모아보기는 docs/submit/cover.md가 표지다. 첫 글의 배너와, 슬라이드 PDF 앞의 페이지 제목은 뺀다 */
 .full-toc ~ .full-entry:first-of-type > .deck-cover { display: none; }
 @media print { body:has(.full-slides) .blog-index { display: none; } }
@@ -103,31 +95,58 @@
 /* 인쇄와 PDF에서는 재생 바를 빼고 poster만 남긴다 */
 @media print { video::-webkit-media-controls { display: none !important; } }
 
-/* 문서 PDF를 overview 문서형의 배치에 맞춘다. 화면과 슬라이드 PDF는 그대로다 */
+/* 문서 PDF를 overview 문서형(overview/)의 글자, 색, 쪽 배치에 맞춘다. 화면과 슬라이드 PDF는 그대로다 */
 @media print and (orientation: portrait) {
-  @page { margin: 13mm 13mm 14mm; @bottom-right { content: counter(page); color: #8a94a6; font-size: 9px; } }
+  /* 문서형의 794px 쪽과 여백 68 / 64 / 72px */
+  @page { margin: 18mm 17mm 19mm; @bottom-right { content: counter(page); color: #586778; font-size: 13px; } }
   body:has(.full-entry) section:not(.full-slides) { font-family: Paperlogy, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif; }
   section:not(.full-slides) .container { width: 100%; max-width: none; padding: 0; }
   section:not(.full-slides).blog-index { margin: 0; padding: 0; }
-  section:not(.full-slides).blog-index h1 { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid #142845; color: #142845; font-size: 24px; text-align: left; }
+  section:not(.full-slides).blog-index h1 { margin: 0 0 20px; padding-bottom: 12px; border-bottom: 2px solid #345878; color: #192b42; font-size: 34px; text-align: left; }
   section:not(.full-slides):has(.full-entry) { margin: 0; padding: 0; }
-  section:not(.full-slides) .deck-reading { padding: 0; font-size: 13px; line-height: 1.55; color: #22324d; }
-  section:not(.full-slides) .deck-reading :is(p, ul, ol, table) { margin-top: 6px; margin-bottom: 6px; font-size: inherit; }
-  section:not(.full-slides) .deck-reading li { margin: 1px 0; font-size: inherit; line-height: inherit; }
-  section:not(.full-slides) .deck-reading h2 { margin: 16px 0 6px; color: #142845; font-size: 16px; break-after: avoid; }
-  section:not(.full-slides) .deck-reading h3 { margin: 10px 0 4px; color: #2f5587; font-size: 13.5px; break-after: avoid; }
+  section:not(.full-slides) .full-entry + .full-entry { break-before: page; margin: 0; padding: 0; border: 0; }
+
+  section:not(.full-slides) .deck-reading { --doc-accent: #345878; padding: 0; font-size: 18px; line-height: 1.5; color: #232b35; }
+  section:not(.full-slides) .deck-reading :is(p, ul, ol, table) { margin: 7px 0; font-size: inherit; }
+  section:not(.full-slides) .deck-reading li { margin: 3px 0 0; font-size: inherit; line-height: inherit; }
+  section:not(.full-slides) .deck-reading h2 { margin: 20px 0 9px; padding: 0 0 6px; border: 0; border-bottom: 1px solid #d5deea; color: #192b42; font-size: 24px; break-after: avoid; }
+  section:not(.full-slides) .deck-reading h3 { margin: 15px 0 6px; color: #345878; font-size: 19px; break-after: avoid; }
+  section:not(.full-slides) .deck-reading h4 { margin: 11px 0 4px; color: #345878; font-size: 17px; break-after: avoid; }
+  section:not(.full-slides) .deck-reading a { color: #25578c; }
   section:not(.full-slides) .deck-reading hr { display: none; }
-  section:not(.full-slides) .deck-reading :is(table, figure, p:has(> img:only-child), .cols, .pair) { break-inside: avoid; }
-  section:not(.full-slides) .deck-reading p > img:only-child { max-width: 78%; max-height: 190px; margin: 0 auto; object-fit: contain; }
-  section:not(.full-slides) .full-entry > .deck-cover { margin: 0 0 8px; }
-  section:not(.full-slides) .full-entry .article-header.article-header--banner { min-height: 0; height: auto; margin: 0; padding: 0 0 6px; background: none; border-bottom: 1px solid #d5dfef; }
+  section:not(.full-slides) .deck-reading :is(table, figure, p:has(> img:only-child), blockquote) { break-inside: avoid; }
+
+  section:not(.full-slides) .full-entry > .deck-cover { margin: 0 0 14px; break-after: avoid; }
+  section:not(.full-slides) .full-entry .article-header.article-header--banner { min-height: 0; height: auto; margin: 0; padding: 0 0 6px; background: none; border-bottom: 1px solid #d5deea; }
   section:not(.full-slides) .full-entry .article-header.article-header--banner::after { display: none; }
-  section:not(.full-slides) .full-entry .article-header.article-header--banner h1 { margin: 0; color: #142845; font-size: 20px; text-align: left; text-shadow: none; }
+  section:not(.full-slides) .full-entry .article-header.article-header--banner h1 { margin: 0; color: #192b42; font-size: 29px; text-align: left; text-shadow: none; }
   section:not(.full-slides) .full-entry .article-header :is(.article-meta, .article-social) { display: none; }
-  /* 첫 장(왼쪽이 그림인 2단)은 설명을 먼저 놓고 그림을 아래에 한 줄로 모은다 */
-  section:not(.full-slides) .deck-reading .cols.cols.cols:has(> div:first-child :is(img, video)) { display: flex; flex-direction: column; gap: 6px; }
-  section:not(.full-slides) .deck-reading .cols.cols.cols:has(> div:first-child :is(img, video)) > div:first-child { order: 2; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; width: 100%; }
-  section:not(.full-slides) .deck-reading .cols.cols.cols:has(> div:first-child :is(img, video)) > div:first-child :is(p, .pair, .stack, .demo-fit, .iframe-still, .iframe-print) { display: contents; }
-  section:not(.full-slides) .deck-reading .cols.cols.cols:has(> div:first-child :is(img, video)) > div:first-child :is(img, video) { flex: 0 0 auto; width: auto; max-width: 48%; height: 170px; max-height: 170px; margin: 0; object-fit: contain; }
-  section:not(.full-slides) .deck-reading .cols.cols.cols:has(> div:first-child :is(img, video)) > div:first-child:not(:has(:is(img, video) ~ :is(img, video), p + p, .pair, .stack, video)) :is(img) { max-width: 80%; height: 220px; max-height: 220px; }
+
+  /* 카드 인용은 문서형처럼 상자 없는 글로 잇는다 */
+  section:not(.full-slides) .deck-reading blockquote { margin: 7px 0; padding: 0; border: 0; background: none; color: inherit; }
+  section:not(.full-slides) .deck-reading blockquote h3 { break-after: avoid; }
+  section:not(.full-slides) .deck-reading p > img:only-child { max-width: 100%; max-height: 300px; margin: 0 auto; object-fit: contain; }
+  /* 문서에서 새 쪽으로 시작할 장은 머리의 이름에 page-start를 적는다 */
+  section:not(.full-slides) .full-entry .deck-reading p.eyebrow.page-start { display: block; height: 0; margin: 0; overflow: hidden; visibility: hidden; break-before: page; }
+  /* 프로젝트 첫 장: 화면 아래에 개요 표를 두고 한 쪽을 쓴다 */
+  section:not(.full-slides) .deck-reading h2:has(> strong) + p > img:only-child { width: 100%; max-height: 380px; }
+  section:not(.full-slides) .deck-reading .doc-only { break-after: page; }
+  section:not(.full-slides) .deck-reading .doc-only table { display: table; width: 100%; margin-top: 12px; font-size: 16px; }
 }
+
+/* 모아보기 문서: 프로젝트 이름은 배너에 있으므로 장 머리의 이름은 빼고, 첫 장 제목은 한 줄 소개 상자로 보인다 */
+.full-entry .deck-reading p.eyebrow, .full-entry .deck-reading .slide-only { display: none; }
+.full-entry .deck-reading h2:has(> strong) { margin: 10px 0; padding: 0; border: 0; font-size: 0; }
+/* 개요 표는 색과 테두리 없이 라벨과 값만 놓는다 */
+.full-entry .deck-reading .doc-only :is(table, tbody, tr, th, td) { border: 0; background: none; box-shadow: none; }
+.full-entry .deck-reading .doc-only :is(th, td) { padding: 3px 0; vertical-align: top; text-align: left; }
+.full-entry .deck-reading .doc-only th { width: 8.5rem; padding-right: 14px; word-break: keep-all; }
+.full-entry .deck-reading h2 > strong { display: block; padding: 4px 13px; border-left: 3px solid #345878; background: light-dark(#edf2f8, #1f2a38); font-size: 1rem; font-weight: 500; }
+
+/* 모아보기 문서에서는 페이지 제목에 이름이 있어 표지의 이름 줄을 뺀다. 슬라이드에는 남는다 */
+.full-toc ~ .full-entry:first-of-type .deck-reading > h2:first-of-type { display: none; }
+/* 모아보기 문서에서 한 문단을 차지하는 그림은 가운데에 놓는다. 작은 아이콘(w:1x, w:2x)은 뺀다 */
+.full-entry .deck-reading p > img:only-child:not([alt^="w:1"]):not([alt^="w:2"]) { display: block; margin-inline: auto; }
+
+/* 어두운 화면에서는 검은 아이콘을 희게 한다 */
+@media screen { :root[data-theme="dark"] .full-entry .deck-reading img[alt^="w:17"] { filter: invert(1); } }
