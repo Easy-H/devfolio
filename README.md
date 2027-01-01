@@ -62,4 +62,4 @@ npx github:chess-freak/underpromotion preview
 - 프로젝트 첫 장의 개요는 슬라이드용 인용과 문서용 표(`<div class="doc-only">`)를 따로 적습니다. 팀, 기간, 담당이나 링크가 바뀌면 둘 다 고칩니다.
 - 문서에서 새 쪽으로 시작할 장은 `<p class="eyebrow page-start">`로 적습니다.
 
-`list: collection`은 빌더의 아직 출시되지 않은 main 기능입니다. 출시되면 `.github/workflows/site.yml`을 출시 버전의 SHA로 바꿉니다.
+`list: collection`은 빌더 v1.3.0부터 있는 기능입니다. 빌더 버전은 `.github/workflows/site.yml`의 SHA로 고정합니다.
